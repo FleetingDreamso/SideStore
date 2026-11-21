@@ -447,13 +447,13 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
     @MainActor
     func resolveRevocation(certificates: [ALTX509Certificate], teamType: ALTTeamType) async throws -> RevokeDecision {
         guard self.isPresenterAvailable else {
-            throw OperationError.invalidParameters("SignInFlowHandler：无法处理证书吊销，因为当前没有可用的视图控制器")
+            throw OperationError.invalidParameters("SignInFlowHandler：无法处理证书撤销，因为当前没有可用的视图控制器")
         }
 
         return try await withCheckedThrowingContinuation { continuation in
             let alertController = UIAlertController(
-                title: NSLocalizedString("吊销证书", comment: ""),
-                message: NSLocalizedString("选择要吊销的 iOS 开发证书：", comment: ""),
+                title: NSLocalizedString("撤销证书", comment: ""),
+                message: NSLocalizedString("选择要撤销的 iOS 开发证书：", comment: ""),
                 preferredStyle: .alert
             )
             
@@ -482,9 +482,9 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
             let initialCount = revokeVC.getSelectedCertificates().count
             let initialTitle: String
             if isPaid {
-                initialTitle = (initialCount == 0) ? "不吊销并继续" : "吊销所选（\(initialCount)）"
+                initialTitle = (initialCount == 0) ? "不撤销并继续" : "撤销所选（\(initialCount)）"
             } else {
-                initialTitle = "吊销"
+                initialTitle = "撤销"
             }
             let actionStyle: UIAlertAction.Style = (isPaid && initialCount == 0) ? .default : .destructive
             let revokeAction = UIAlertAction(title: initialTitle, style: actionStyle) { _ in
@@ -498,10 +498,10 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 revokeAction.isEnabled = true
                 revokeVC.onSelectionChanged = { selected in
                     if selected.isEmpty {
-                        revokeAction.setValue(NSLocalizedString("不吊销并继续", comment: ""), forKey: "title")
+                        revokeAction.setValue(NSLocalizedString("不撤销并继续", comment: ""), forKey: "title")
                         revokeAction.setValue(nil, forKey: "titleTextColor")
                     } else {
-                        revokeAction.setValue("吊销所选（\(selected.count)）", forKey: "title")
+                        revokeAction.setValue("撤销所选（\(selected.count)）", forKey: "title")
                         revokeAction.setValue(UIColor.systemRed, forKey: "titleTextColor")
                     }
                 }

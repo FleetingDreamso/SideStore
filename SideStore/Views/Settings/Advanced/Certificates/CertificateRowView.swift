@@ -105,7 +105,7 @@ struct CertificateRowView: View {
             }
             if isRemote {
                 SwiftUI.Button(role: .destructive) { onRevoke() } label: {
-                    Label("吊销", systemImage: "xmark.circle")
+                    Label("撤销", systemImage: "xmark.circle")
                 }
             }
             if viewModel.isCertificateLocallyCached(cert) {

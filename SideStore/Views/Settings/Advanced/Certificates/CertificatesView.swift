@@ -300,15 +300,15 @@ struct CertificatesView: View {
         let contentVC = RevokeAlertViewController()
         
         let alertController = UIAlertController(
-            title: NSLocalizedString("吊销证书", comment: ""),
-            message: NSLocalizedString("确定要吊销此证书吗？这将在 Apple 的服务器上永久删除该证书。", comment: ""),
+            title: NSLocalizedString("撤销证书", comment: ""),
+            message: NSLocalizedString("确定要撤销此证书吗？这将在 Apple 的服务器上永久删除该证书。", comment: ""),
             preferredStyle: .alert
         )
         
         alertController.setValue(contentVC, forKey: "contentViewController")
         
         let cancelAction = UIAlertAction(title: NSLocalizedString("取消", comment: ""), style: .cancel, handler: nil)
-        let revokeAction = UIAlertAction(title: NSLocalizedString("吊销", comment: ""), style: .destructive) { _ in
+        let revokeAction = UIAlertAction(title: NSLocalizedString("撤销", comment: ""), style: .destructive) { _ in
             let keepLocal = contentVC.isKeepLocalChecked
             viewModel.revokeCertificate(cert, keepLocal: keepLocal, presentingViewController: presentingViewController)
         }

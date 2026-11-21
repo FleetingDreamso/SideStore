@@ -378,7 +378,7 @@ class CertificatesViewModel: ObservableObject {
     
     func revokeCertificate(_ certificate: ALTX509Certificate, keepLocal: Bool = false, presentingViewController: UIViewController? = nil) {
         guard self.remoteSerials.contains(certificate.serialNumber) else {
-            self.errorMessage = "此证书已在 Apple 的服务器上被吊销。"
+            self.errorMessage = "此证书已在 Apple 的服务器上被撤销。"
             return
         }
         
@@ -399,14 +399,14 @@ class CertificatesViewModel: ObservableObject {
                             CertificateManager.shared.clearActiveCertificate()
                             self.activeSerialNumber = nil
                         }
-                        self.alertMessage = "证书吊销成功。"
+                        self.alertMessage = "证书撤销成功。"
                     } else {
-                        self.alertMessage = "证书已在 Apple 的服务器上吊销，本地副本已保留。"
+                        self.alertMessage = "证书已在 Apple 的服务器上撤销，本地副本已保留。"
                     }
                     self.showAlert    = true
                     self.loadCertificates(presentingViewController: presentingViewController)
                 } else {
-                    self.errorMessage = "吊销证书失败。"
+                    self.errorMessage = "撤销证书失败。"
                 }
             } catch {
                 if !(error is CancellationError) { self.errorMessage = error.localizedDescription }

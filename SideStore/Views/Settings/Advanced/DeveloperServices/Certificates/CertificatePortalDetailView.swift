@@ -64,14 +64,14 @@ struct CertificatePortalDetailView: View {
                 InfoRow(label: "状态", value: isExpired ? "已过期" : "有效", valueColor: isExpired ? .red : .green)
             }
 
-            Section(footer: Text("吊销证书会在 Apple 的服务器上永久使其失效。仅绑定此证书的描述文件可能需要重新生成。")) {
+            Section(footer: Text("撤销证书会在 Apple 的服务器上永久使其失效。仅绑定此证书的描述文件可能需要重新生成。")) {
                 SwiftUI.Button(role: .destructive) {
                     showRevokeAlert = true
                 } label: {
                     HStack {
                         Spacer()
                         Image(systemName: "trash")
-                        Text("在开发者后台中吊销证书")
+                        Text("在开发者后台中撤销证书")
                             .fontWeight(.semibold)
                         Spacer()
                     }
@@ -89,9 +89,9 @@ struct CertificatePortalDetailView: View {
         }
         .alert(isPresented: $showRevokeAlert) {
             Alert(
-                title: Text("吊销证书？"),
-                message: Text("确定要在 Apple 开发者后台中吊销“\(certificate.name)”吗？此操作无法撤销。"),
-                primaryButton: .destructive(Text("吊销")) {
+                title: Text("撤销证书？"),
+                message: Text("确定要在 Apple 开发者后台中撤销“\(certificate.name)”吗？此操作无法恢复。"),
+                primaryButton: .destructive(Text("撤销")) {
                     Task {
                         let success = await viewModel.revokeCertificate(certificate, presentingViewController: presentingViewController)
                         if success {

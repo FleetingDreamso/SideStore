@@ -31,7 +31,7 @@ struct CertificatesPortalListView: View {
 
     var body: some View {
         List {
-            Section(header: Text("证书（\(viewModel.certificates.count)）"), footer: Text("已在你的 Apple 开发者团队中注册的证书。吊销会使该证书在 Apple 开发者后台中失效。")) {
+            Section(header: Text("证书（\(viewModel.certificates.count)）"), footer: Text("已在你的 Apple 开发者团队中注册的证书。撤销会使该证书在 Apple 开发者后台中失效。")) {
                 if filteredCertificates.isEmpty {
                     if viewModel.isLoading {
                         HStack {
@@ -56,7 +56,7 @@ struct CertificatesPortalListView: View {
                                 certificateToRevoke = cert
                                 showRevokeConfirmation = true
                             } label: {
-                                Label("吊销", systemImage: "trash")
+                                Label("撤销", systemImage: "trash")
                             }
                         }
                         #endif
@@ -65,7 +65,7 @@ struct CertificatesPortalListView: View {
                                 certificateToRevoke = cert
                                 showRevokeConfirmation = true
                             } label: {
-                                Label("吊销", systemImage: "trash")
+                                Label("撤销", systemImage: "trash")
                             }
                         }
                     }
@@ -84,9 +84,9 @@ struct CertificatesPortalListView: View {
         }
         .alert(isPresented: $showRevokeConfirmation) {
             Alert(
-                title: Text("吊销证书？"),
-                message: Text("确定要在 Apple 开发者后台中吊销“\(certificateToRevoke?.name ?? "此证书")”吗？此操作无法撤销。"),
-                primaryButton: .destructive(Text("吊销")) {
+                title: Text("撤销证书？"),
+                message: Text("确定要在 Apple 开发者后台中撤销“\(certificateToRevoke?.name ?? "此证书")”吗？此操作无法恢复。"),
+                primaryButton: .destructive(Text("撤销")) {
                     if let cert = certificateToRevoke {
                         Task {
                             _ = await viewModel.revokeCertificate(cert, presentingViewController: presentingViewController)

@@ -97,7 +97,7 @@ struct CertificateDetailView: View {
                         detailRow(title: "所有者 ID", value: redactableValue(ownerId))
                     }
                     if let autoRotation = portalMetadata?.autoRotationEnabled ?? certificate.autoRotationEnabled {
-                        detailRow(title: "自动轮换", value: autoRotation ? "已启用" : "已禁用")
+                        detailRow(title: "自动轮换", value: autoRotation ? "已启用" : "已停用")
                     }
                 } header: {
                     Text("开发者后台信息")

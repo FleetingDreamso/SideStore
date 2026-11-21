@@ -86,7 +86,7 @@ class DeveloperServicesViewModel: ObservableObject {
         do {
             _ = try await DeveloperPortalProxy.shared.revokeCertificate(certificate)
             self.certificates.removeAll { $0.serialNumber == certificate.serialNumber }
-            self.showToastMessage("已吊销证书“\(certificate.name)”")
+            self.showToastMessage("已撤销证书“\(certificate.name)”")
             return true
         } catch {
             debugLog("[DeveloperServices] revokeCertificate failed: \(error)")
@@ -418,7 +418,7 @@ class DeveloperServicesViewModel: ObservableObject {
             if let idx = self.devices.firstIndex(where: { $0.identifier == device.identifier }) {
                 self.devices[idx] = disabled
             }
-            self.showToastMessage("已禁用设备“\(device.name)”")
+            self.showToastMessage("已停用设备“\(device.name)”")
             return true
         } catch {
             self.errorMessage = error.localizedDescription

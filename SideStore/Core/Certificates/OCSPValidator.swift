@@ -22,7 +22,7 @@ public enum OCSPValidationError: Error, LocalizedError {
         case .expired:
             return "证书已过期。"
         case .revoked:
-            return "该证书已被 Apple 吊销。"
+            return "该证书已被 Apple 撤销。"
         case .invalidCertificate:
             return "解析证书数据失败。"
         case .missingIntermediateCertificate:

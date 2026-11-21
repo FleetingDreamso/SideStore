@@ -26,7 +26,7 @@ enum SideJITConnectionStatus: Equatable {
     
     var title: String {
         switch self {
-        case .disabled: return "已禁用"
+        case .disabled: return "已停用"
         case .ready(let latency, _): return "就绪（\(latency) 毫秒）"
         case .discovering: return "正在发现 Bonjour…"
         case .checking: return "正在检查连接…"
@@ -163,7 +163,7 @@ struct SideJITServerConfigView: View {
                 Text("已解析地址")
                     .layoutPriority(1)
                 Spacer()
-                Text(!isServerEnabled ? "已禁用" : (resolvedAddress.isEmpty ? "正在解析…" : resolvedAddress))
+                Text(!isServerEnabled ? "已停用" : (resolvedAddress.isEmpty ? "正在解析…" : resolvedAddress))
                     .font(.system(size: 13, design: .monospaced))
                     .foregroundColor((!isServerEnabled || resolvedAddress.isEmpty) ? .secondary : .primary)
                     .lineLimit(1)

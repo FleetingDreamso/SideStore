@@ -127,7 +127,7 @@ struct SourceError: ALTLocalizedError
             }
             
             let permissionType = permission.type.localizedName ?? NSLocalizedString("权限", comment: "")
-            let failureReason = String(format: NSLocalizedString("%@ 的 %@ 在“%@”中缺少用途说明。", comment: ""), permissionType.lowercased(), permission.rawValue, appName)
+            let failureReason = String(format: NSLocalizedString("缺少 %@“%@”的用途说明（应用：%@）。", comment: ""), permissionType.lowercased(), permission.rawValue, appName)
             return failureReason
             
         case .missingScreenshotSize:

@@ -282,7 +282,7 @@ extension PillButton {
             self.tintColor = .refreshRed
             self.borderColor = nil
             self.borderWidth = 0
-            self.setTitle(NSLocalizedString("已吊销", comment: ""), for: .normal)
+            self.setTitle(NSLocalizedString("已撤销", comment: ""), for: .normal)
             
         case .expired:
             self.countdownDate = nil
