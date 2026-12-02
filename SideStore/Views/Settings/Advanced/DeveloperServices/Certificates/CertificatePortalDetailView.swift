@@ -64,7 +64,7 @@ struct CertificatePortalDetailView: View {
                 InfoRow(label: "状态", value: isExpired ? "已过期" : "有效", valueColor: isExpired ? .red : .green)
             }
 
-            Section(footer: Text("撤销证书会在 Apple 的服务器上永久使其失效。仅绑定此证书的描述文件可能需要重新生成。")) {
+            Section(footer: Text("撤销证书会在 Apple 服务器上使其永久失效。仅绑定此证书的描述文件可能需要重新生成。")) {
                 SwiftUI.Button(role: .destructive) {
                     showRevokeAlert = true
                 } label: {

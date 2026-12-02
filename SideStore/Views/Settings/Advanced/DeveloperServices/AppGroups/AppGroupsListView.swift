@@ -38,7 +38,7 @@ struct AppGroupsListView: View {
 
     var body: some View {
         List {
-            Section(header: Text("App 小组（\(viewModel.appGroups.count)）"), footer: Text("App 小组可在同一开发者团队内的多个应用和扩展之间共享数据。点按某个小组可编辑其名称或将其删除。")) {
+            Section(header: Text("App 小组（\(viewModel.appGroups.count)）"), footer: Text("App 小组可在同一开发者团队内的多个应用和扩展之间共享数据。点按某个小组可重命名或删除。")) {
                 if filteredGroups.isEmpty {
                     if viewModel.isLoading {
                         HStack {

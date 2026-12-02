@@ -558,7 +558,7 @@ struct PairingFileManagementView: View {
         case .rppairing:
             return "rppairing"
         case .unknown:
-            return "unknown"
+            return "未知"
         }
     }
 

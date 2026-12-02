@@ -216,7 +216,7 @@ public actor AnisetteConfigManager {
             
             guard let finalClientInfo = clientInfo, !finalClientInfo.isEmpty,
                   let finalUserAgent = userAgent, !finalUserAgent.isEmpty else {
-                throw NSError(domain: "AnisetteConfigManager", code: -2, userInfo: [NSLocalizedDescriptionKey: "缺少必需键或其为空（clientInfo、userAgent）。"])
+                throw NSError(domain: "AnisetteConfigManager", code: -2, userInfo: [NSLocalizedDescriptionKey: "必需键缺失或为空（clientInfo、userAgent）。"])
             }
             
             config = AnisetteConfig(

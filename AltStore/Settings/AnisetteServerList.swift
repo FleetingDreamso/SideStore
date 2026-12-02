@@ -423,7 +423,7 @@ struct AnisetteServersView: View {
                                 }
                             }
                         } label: {
-                            Label("导出当前", systemImage: "square.and.arrow.up")
+                            Label("导出当前目录", systemImage: "square.and.arrow.up")
                         }
 
                         SwiftUI.Button {
@@ -434,7 +434,7 @@ struct AnisetteServersView: View {
                                 }
                             }
                         } label: {
-                            Label("导出原始", systemImage: "doc.on.doc")
+                            Label("导出初始目录", systemImage: "doc.on.doc")
                         }
 
                         SwiftUI.Button(role: .destructive) {
@@ -474,7 +474,7 @@ struct AnisetteServersView: View {
                                 }
                             }
                         } label: {
-                            Label("导出当前", systemImage: "square.and.arrow.up")
+                            Label("导出当前目录", systemImage: "square.and.arrow.up")
                         }
 
                         if viewModel.isOfflineMode {
@@ -486,7 +486,7 @@ struct AnisetteServersView: View {
                                     }
                                 }
                             } label: {
-                                Label("导出原始", systemImage: "doc.on.doc")
+                                Label("导出初始目录", systemImage: "doc.on.doc")
                             }
                         } else if viewModel.source != AnisetteViewModel.defaultSource {
                             SwiftUI.Button(role: .destructive) {
@@ -626,7 +626,7 @@ struct AnisetteServersView: View {
                             }
                         }
                     } label: {
-                        Label("导出当前", systemImage: "square.and.arrow.up")
+                        Label("导出当前目录", systemImage: "square.and.arrow.up")
                     }
 
                     if viewModel.isOfflineMode {
@@ -638,7 +638,7 @@ struct AnisetteServersView: View {
                                 }
                             }
                         } label: {
-                            Label("导出原始", systemImage: "doc.on.doc")
+                            Label("导出初始目录", systemImage: "doc.on.doc")
                         }
                     }
 
@@ -668,7 +668,7 @@ struct AnisetteServersView: View {
                     viewModel.showHiddenServers.toggle()
                 }
             }
-            SwiftUI.Button("导出当前") {
+            SwiftUI.Button("导出当前目录") {
                 Task {
                     if let url = await viewModel.exportCatalog(unmodified: false), let topVC = UIApplication.shared.topViewController() {
                         TVWebFileTransferManager.shared.startExport(fileURL: url, title: "导出 Anisette 服务器 JSON", presentingVC: topVC)
@@ -676,7 +676,7 @@ struct AnisetteServersView: View {
                 }
             }
             if viewModel.isOfflineMode {
-                SwiftUI.Button("导出原始") {
+                SwiftUI.Button("导出初始目录") {
                     Task {
                         if let url = await viewModel.exportCatalog(unmodified: true), let topVC = UIApplication.shared.topViewController() {
                             TVWebFileTransferManager.shared.startExport(fileURL: url, title: "导出 Anisette 服务器 JSON", presentingVC: topVC)

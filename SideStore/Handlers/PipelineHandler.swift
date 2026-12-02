@@ -457,7 +457,7 @@ final class PipelineHandler: PipelineExecutionHandler,
         }
         
         let title = NSLocalizedString("App 小组不一致", comment: "")
-        let message = String(format: NSLocalizedString("App 小组“%@”与应用 Bundle ID 的大小写不一致。是否要将其更正为“%@”？", comment: ""), originalGroup, correctedGroup)
+        let message = String(format: NSLocalizedString("App 小组“%@”与应用 Bundle ID 的大小写不一致。是否要改为“%@”？", comment: ""), originalGroup, correctedGroup)
         
         return await withCheckedContinuation { continuation in
             let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
@@ -466,7 +466,7 @@ final class PipelineHandler: PipelineExecutionHandler,
                 continuation.resume(returning: .correctAndProceed(correctedGroup))
             })
             
-            alert.addAction(UIAlertAction(title: NSLocalizedString("保留原始", comment: ""), style: .destructive) { _ in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("保留原样", comment: ""), style: .destructive) { _ in
                 continuation.resume(returning: .keepOriginal(originalGroup))
             })
             
@@ -486,7 +486,7 @@ final class PipelineHandler: PipelineExecutionHandler,
 
         return try await withCheckedThrowingContinuation { continuation in
             let title = NSLocalizedString("自定义应用图标", comment: "")
-            let message = String(format: NSLocalizedString("是否要为“%@”选择自定义图标，还是保留原始图标？", comment: ""), appName)
+            let message = String(format: NSLocalizedString("是否要为“%@”选择自定义图标，还是保留原图标？", comment: ""), appName)
 
             let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
 
@@ -540,7 +540,7 @@ final class PipelineHandler: PipelineExecutionHandler,
                 #endif
             })
 
-            alert.addAction(UIAlertAction(title: NSLocalizedString("保留原始图标", comment: ""), style: .default) { _ in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("保留原图标", comment: ""), style: .default) { _ in
                 continuation.resume(returning: nil)
             })
 

@@ -681,7 +681,7 @@ struct ExtensionInfoView: View {
                 InfoRow(label: "版本", value: versionStr)
 
                 if let minOS = plist?["MinimumOSVersion"] as? String {
-                    InfoRow(label: "最低 iOS", value: minOS)
+                    InfoRow(label: "最低 iOS 版本", value: minOS)
                 }
                 if let exec = plist?["CFBundleExecutable"] as? String, let extURL = extensionURL {
                     let execURL = extURL.appendingPathComponent(exec)
@@ -940,7 +940,7 @@ struct BundleInspectorView: View {
                     }
                 }
                 if let minOS = infoPlist?["MinimumOSVersion"] as? String {
-                    InfoRow(label: "最低 iOS", value: minOS)
+                    InfoRow(label: "最低 iOS 版本", value: minOS)
                 }
             }
 

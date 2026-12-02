@@ -251,7 +251,7 @@ struct DeveloperOptionsView: View {
                                 Image(systemName: "clock.arrow.circlepath")
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundColor(Color(red: 1.0, green: 0.27, blue: 0.27))
-                                Text("清除刷新尝试记录")
+                                Text("清除刷新记录")
                                     .font(.system(size: 17, weight: .bold))
                                     .foregroundColor(Color(red: 1.0, green: 0.27, blue: 0.27))
                                 Spacer()
@@ -651,13 +651,13 @@ struct DeveloperOptionsView: View {
         } message: {
             Text("删除数据库将从 SideStore 中移除所有应用条目和源。")
         }
-        .alert("清除刷新尝试记录", isPresented: $showClearRefreshAttemptsConfirmation) {
+        .alert("清除刷新记录", isPresented: $showClearRefreshAttemptsConfirmation) {
             SwiftUI.Button("清除", role: .destructive) {
                 clearRefreshAttempts()
             }
             SwiftUI.Button("取消", role: .cancel) {}
         } message: {
-            Text("确定要清除所有现有的刷新尝试记录吗？")
+            Text("确定要清除所有现有的刷新记录吗？")
         }
         #if DEBUG
         .alert("导出账号", isPresented: $showExportPasswordPrompt) {

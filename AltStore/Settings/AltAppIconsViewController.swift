@@ -18,7 +18,7 @@ extension UIApplication
 
 private final class AltIcon: Decodable
 {
-    static let defaultName: String = "原始"
+    static let defaultName: String = "原版"
     
     var name: String
     var imageName: String

@@ -71,7 +71,7 @@ struct CodeResourcesViewer: View {
     var body: some View {
         List {
             if isLoaded && parseError == nil {
-                Section(header: Text("代码签名封条")) {
+                Section(header: Text("代码签名封存")) {
                     InfoRow(label: "文件", value: url.lastPathComponent)
                     InfoRow(label: "已封存文件总数", value: "\(entries.count)")
                     InfoRow(label: "签名规则", value: "\(rules.count)")

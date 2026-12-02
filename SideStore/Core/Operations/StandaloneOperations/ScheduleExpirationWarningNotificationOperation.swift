@@ -36,7 +36,7 @@ final class ScheduleExpirationWarningNotificationOperation: BaseStandaloneOperat
         }
 
         let milestones: [(id: String, timeBeforeExp: TimeInterval, title: String, body: String)] = [
-            ("24h", 24 * 60 * 60, "SideStore 即将到期", "SideStore 将在 24 小时后到期。请打开应用并刷新，以防其过期。"),
+            ("24h", 24 * 60 * 60, "SideStore 即将到期", "SideStore 将在 24 小时后到期。请打开应用并刷新，以免过期。"),
             ("6h",   6 * 60 * 60, "SideStore 马上就要到期了", "SideStore 将在 6 小时后到期！请立即刷新以防过期。"),
             ("0h",   0,           "SideStore 已过期", "SideStore 已过期。请刷新或重新安装该应用。")
         ]

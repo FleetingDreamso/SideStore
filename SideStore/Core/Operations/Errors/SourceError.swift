@@ -178,7 +178,7 @@ struct SourceError: ALTLocalizedError
                 return recoverySuggestion
             }
             
-        case .changedID: return NSLocalizedString("源添加后无法更改其标识符。此源将无法再更新。", comment: "")
+        case .changedID: return NSLocalizedString("源添加后无法更改标识符。此源将无法再更新。", comment: "")
         case .duplicate:
             let recoverySuggestion = NSLocalizedString("请移除现有的源以添加此源。", comment: "")
             return recoverySuggestion

@@ -64,8 +64,8 @@ private extension RefreshAttemptsViewController
         }
         
         let placeholderView = PlaceholderView()
-        placeholderView.textLabel.text = NSLocalizedString("没有刷新尝试", comment: "")
-        placeholderView.detailTextLabel.text = NSLocalizedString("你使用 SideStore 的次数越多，iOS 允许它在后台刷新应用的频率就越高。", comment: "")
+        placeholderView.textLabel.text = NSLocalizedString("没有刷新记录", comment: "")
+        placeholderView.detailTextLabel.text = NSLocalizedString("你使用 SideStore 越多，iOS 允许它在后台刷新应用的频率就越高。", comment: "")
         dataSource.placeholderView = placeholderView
         
         return dataSource

@@ -140,7 +140,7 @@ struct CertificatesView: View {
             }
             SwiftUI.Button("取消", role: .cancel) {}
         } message: {
-            Text("确定要在本地删除此证书吗？这会将其从本地缓存中移除。")
+            Text("确定要在本地删除此证书吗？这会从本地缓存中移除。")
         }
         .alert("输入导入证书的密码", isPresented: $viewModel.showPasswordPromptForImport) {
             SecureField("密码", text: $viewModel.importPasswordInput)

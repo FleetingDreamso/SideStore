@@ -100,7 +100,7 @@ struct CacheManagementView: View {
             let appName = viewModel.itemToDelete?.name ?? "此应用"
             return Alert(
                 title: Text("删除已缓存的应用？"),
-                message: Text("如果删除，SideStore 在重新安装、备份、重签或刷新时将需要原始 IPA 文件。确定要删除“\(appName)”的缓存应用包吗？"),
+                message: Text("如果删除，SideStore 在重新安装、备份、重签或刷新时将需要原版 IPA 文件。确定要删除“\(appName)”的缓存应用包吗？"),
                 primaryButton: .destructive(Text("删除")) {
                     if let item = viewModel.itemToDelete {
                         viewModel.deleteItem(item)

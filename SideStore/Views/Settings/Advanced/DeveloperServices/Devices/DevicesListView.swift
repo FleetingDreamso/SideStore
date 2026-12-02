@@ -52,7 +52,7 @@ struct DevicesListView: View {
 
     var body: some View {
         List {
-            Section(header: Text("已注册设备（\(viewModel.devices.count)）"), footer: Text("在开发者团队中注册的设备可以运行开发签名的应用。点按任一设备可编辑其名称、停用或删除它。")) {
+            Section(header: Text("已注册设备（\(viewModel.devices.count)）"), footer: Text("在开发者团队中注册的设备可以运行开发签名的应用。点按任一设备可重命名、停用或删除。")) {
                 if filteredDevices.isEmpty {
                     if viewModel.isLoading {
                         HStack {

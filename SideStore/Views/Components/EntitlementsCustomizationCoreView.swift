@@ -394,7 +394,7 @@ public struct EntitlementsCustomizationCoreView: View {
                             }
 
                         if entry.isAppDefault {
-                            Text("应用默认")
+                            Text("默认值")
                                 .font(.system(size: 9, weight: .bold))
                                 .foregroundColor(.blue)
                                 .padding(.horizontal, 6)
