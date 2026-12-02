@@ -156,7 +156,7 @@ open class PersistentContainer: NSPersistentContainer, @unchecked Sendable {
         var mappingModel: NSMappingModel?
         guard self.progressiveMigrationManager(forSourceModel: sourceModel, destinationModel: self.managedObjectModel, configuration: configuration, mappingModel: &mappingModel) != nil, mappingModel != nil else {
             throw DatabaseError.databaseDowngradeDetected(
-                reason: NSLocalizedString("无法降级此数据库：没有有效的迁移路径。请更新 SideStore 或重置数据库。", comment: "")
+                reason: NSLocalizedString("没有可用于降级此数据库的有效迁移路径。请更新 SideStore 或重置数据库。", comment: "")
             )
         }
     }
