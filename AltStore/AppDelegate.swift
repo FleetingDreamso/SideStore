@@ -563,7 +563,7 @@ private extension AppDelegate
                 DispatchQueue.main.async {
                     if UIApplication.shared.applicationState == .active {
                         if !updates.isEmpty, let window = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.windows.first(where: { $0.isKeyWindow }) }).first {
-                            let toastView = ToastView(text: "有新的更新可用", detailText: "有 \(updates.count) 个可用更新")
+                            let toastView = ToastView(text: "有新的更新可用", detailText: "有 \(updates.count) 个可用更新。")
                             toastView.show(in: window)
                         }
                     } else {

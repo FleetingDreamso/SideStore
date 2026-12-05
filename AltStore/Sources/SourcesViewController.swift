@@ -271,7 +271,7 @@ private extension SourcesViewController
             }
             else
             {
-                dateText = NSLocalizedString("永不", comment: "")
+                dateText = NSLocalizedString("从未", comment: "")
             }
                             
             let text = String(format: NSLocalizedString("最近更新：%@", comment: ""), dateText)

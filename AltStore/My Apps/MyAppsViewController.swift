@@ -1560,7 +1560,7 @@ private extension MyAppsViewController
                 break
             case .success:
                 toast = ToastView(text: "已为 \(installedApp.name) 导入备份",
-                                  detailText: "使用“恢复备份”选项从此导入的备份中恢复数据")
+                                  detailText: "使用“恢复备份”选项，从这次导入的备份中恢复数据。")
             }
             DispatchQueue.main.async {
                 toast.show(in: self)

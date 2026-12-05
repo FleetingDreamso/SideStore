@@ -911,7 +911,7 @@ struct DeveloperOptionsView: View {
         #endif
         do {
             if let rotatedURL = try WidgetLogManager.rotateLog() {
-                let toastView = ToastView(text: NSLocalizedString("已轮换 \(logName) 日志", comment: ""), detailText: "已保存至 WidgetLogs/\(rotatedURL.lastPathComponent)")
+                let toastView = ToastView(text: NSLocalizedString("已轮换 \(logName) 日志", comment: ""), detailText: "已保存至 WidgetLogs/\(rotatedURL.lastPathComponent)。")
                 toastView.show(in: top)
             } else {
                 let toastView = ToastView(text: NSLocalizedString("\(logName) 日志为空", comment: ""), detailText: "没有可轮换的内容。")
