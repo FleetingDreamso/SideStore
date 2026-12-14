@@ -21,8 +21,9 @@ concurrency:
 jobs:
   build:
     runs-on: xcode-27
+    permissions:
+      contents: write
     env:
-    contents: write
       DEPLOY_KEY: ${{ secrets.CROSS_REPO_PUSH_KEY }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       RELEASE_NAME: Nightly
